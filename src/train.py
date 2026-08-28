@@ -254,7 +254,7 @@ joblib.dump(
 print(" Model Saved Successfully at "+model_loc)
 
 
-#Step 9 — Find the Worst Predictions
+# — Find the Worst Predictions
 
 results = pd.DataFrame({
     "actual_memory_gb": y_test.values,
@@ -282,7 +282,7 @@ print(
     .head(10)
 )
 
-#Step 10 — Understand Under-Prediction vs Over-Prediction
+# — Understand Under-Prediction vs Over-Prediction
 
 
 under_predictions = results[
@@ -308,7 +308,7 @@ print(
     f"{under_prediction_rate:.2f}%"
 )
 
-#Step 11 — Feature Importance
+#Get — Feature Importance
 
 importance = pd.Series(
     model.feature_importances_,
@@ -323,8 +323,8 @@ print("\nFeature Importance")
 print("-" * 50)
 print(importance)
 
-#Step 13 — Convert Prediction → Recommendation
-# Step 14 — Create Our First Recommendation Function
+#— Convert Prediction → Recommendation
+#— Create Our First Recommendation Function
 
 def recommend_memory( predicted_memory, safety_factor=1.20):
     recommended_memory = (
